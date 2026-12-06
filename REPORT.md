@@ -1,6 +1,6 @@
 # CI/CD Pipeline Integration: Report
 
-**Group members:** Anar Mammadl (individual submission, no group)
+**Group members:** Anar Mammadli (individual submission, no group)
 
 **GitHub repository:** https://github.com/An204o/redis-visit-counter-cicd
 **Successful workflow run (push-triggered):** https://github.com/An204o/redis-visit-counter-cicd/actions/runs/47666114940
