@@ -1,0 +1,925 @@
+﻿2026-12-06T15:18:41.6597284Z Current runner version: '2.338.2'
+##[group]Runner Image Provisioner
+Hosted Compute Agent
+Version: 20261111.635
+Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Build Date: 2026-11-11T01:49:01Z
+Worker ID: {70e5549a-f177-4e23-9b73-8036546f9a67}
+Region: northcentralus
+Cloud: Azure
+##[endgroup]
+##[group]Operating System
+Ubuntu
+26.04.1
+LTS
+##[endgroup]
+##[group]Runner Image
+Image: ubuntu-26.04
+Version: 20261129.15.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+##[endgroup]
+##[group]GITHUB_TOKEN Permissions
+Contents: read
+Metadata: read
+##[endgroup]
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+Download action repository 'hashicorp/setup-terraform@v3' (SHA:b9cd54a3c349d3f38e8881555d616ced269862dd)
+Complete job name: deploy
+##[group]Run actions/checkout@v4
+with:
+  repository: An204o/redis-visit-counter-cicd
+  token: ***
+  ssh-strict: true
+  ssh-user: git
+  persist-credentials: true
+  clean: true
+  sparse-checkout-cone-mode: true
+  fetch-depth: 1
+  fetch-tags: false
+  show-progress: true
+  lfs: false
+  submodules: false
+  set-safe-directory: true
+  allow-unsafe-pr-checkout: false
+##[endgroup]
+Syncing repository: An204o/redis-visit-counter-cicd
+##[group]Getting Git version info
+Working directory is '/home/runner/work/redis-visit-counter-cicd/redis-visit-counter-cicd'
+[command]/usr/bin/git version
+git version 2.56.1
+##[endgroup]
+Temporarily overriding HOME='/home/runner/work/_temp/7eb1dd1a-6f4d-416c-a634-c55b5557dd89' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/redis-visit-counter-cicd/redis-visit-counter-cicd
+Deleting the contents of '/home/runner/work/redis-visit-counter-cicd/redis-visit-counter-cicd'
+##[group]Initializing the repository
+[command]/usr/bin/git init /home/runner/work/redis-visit-counter-cicd/redis-visit-counter-cicd
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/redis-visit-counter-cicd/redis-visit-counter-cicd/.git/
+[command]/usr/bin/git remote add origin https://github.com/An204o/redis-visit-counter-cicd
+##[endgroup]
+##[group]Disabling automatic garbage collection
+[command]/usr/bin/git config --local gc.auto 0
+##[endgroup]
+##[group]Setting up auth
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+[command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+##[endgroup]
+##[group]Fetching the repository
+[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7f03efa35b42a0114d3da5a8de917197b9c1474e:refs/remotes/origin/main
+From https://github.com/An204o/redis-visit-counter-cicd
+ * [new ref]         7f03efa35b42a0114d3da5a8de917197b9c1474e -> origin/main
+##[endgroup]
+##[group]Determining the checkout info
+##[endgroup]
+[command]/usr/bin/git sparse-checkout disable
+[command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+##[group]Checking out the ref
+[command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Switched to a new branch 'main'
+branch 'main' set up to track 'origin/main'.
+##[endgroup]
+[command]/usr/bin/git log -1 --format=%H
+7f03efa35b42a0114d3da5a8de917197b9c1474e
+##[group]Run docker version --format 'docker server {{.Server.Version}}'
+docker version --format 'docker server {{.Server.Version}}'
+docker ps
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+docker server 29.4.2
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+##[group]Run python3 -m py_compile app/app.py
+python3 -m py_compile app/app.py
+docker build -t visit-app:ci app
+docker image ls visit-app
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 472B done
+#1 DONE 0.0s
+
+#2 [auth] library/python:pull token for registry-1.docker.io
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 0.5s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 939B done
+#5 DONE 0.0s
+
+#6 [1/6] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#6 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+#6 sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 248B / 248B 0.0s done
+#6 sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 1.29MB / 1.29MB 0.1s done
+#6 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 12.12MB / 12.12MB 0.2s done
+#6 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 0.3s done
+#6 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+#6 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 1.0s done
+#6 DONE 1.3s
+
+#6 [1/6] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#6 extracting sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 0.1s done
+#6 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712
+#6 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 0.4s done
+#6 DONE 1.8s
+
+#6 [1/6] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#6 extracting sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 done
+#6 DONE 1.8s
+
+#7 [2/6] WORKDIR /srv
+#7 DONE 0.7s
+
+#8 [3/6] COPY requirements.txt extra-ca.cr[t] ./
+#8 DONE 0.0s
+
+#9 [4/6] RUN if [ -f extra-ca.crt ]; then export PIP_CERT=/srv/extra-ca.crt; fi;     pip install --no-cache-dir -r requirements.txt
+#9 1.534 Collecting flask==3.0.3 (from -r requirements.txt (line 1))
+#9 1.555   Downloading flask-3.0.3-py3-none-any.whl.metadata (3.2 kB)
+#9 1.581 Collecting redis==5.0.8 (from -r requirements.txt (line 2))
+#9 1.585   Downloading redis-5.0.8-py3-none-any.whl.metadata (9.2 kB)
+#9 1.600 Collecting gunicorn==22.0.0 (from -r requirements.txt (line 3))
+#9 1.604   Downloading gunicorn-22.0.0-py3-none-any.whl.metadata (4.4 kB)
+#9 1.622 Collecting Werkzeug>=3.0.0 (from flask==3.0.3->-r requirements.txt (line 1))
+#9 1.625   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+#9 1.636 Collecting Jinja2>=3.1.2 (from flask==3.0.3->-r requirements.txt (line 1))
+#9 1.640   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#9 1.651 Collecting itsdangerous>=2.1.2 (from flask==3.0.3->-r requirements.txt (line 1))
+#9 1.655   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#9 1.670 Collecting click>=8.1.3 (from flask==3.0.3->-r requirements.txt (line 1))
+#9 1.673   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#9 1.680 Collecting blinker>=1.6.2 (from flask==3.0.3->-r requirements.txt (line 1))
+#9 1.684   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+#9 1.696 Collecting packaging (from gunicorn==22.0.0->-r requirements.txt (line 3))
+#9 1.700   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#9 1.743 Collecting MarkupSafe>=2.0 (from Jinja2>=3.1.2->flask==3.0.3->-r requirements.txt (line 1))
+#9 1.747   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#9 1.758 Downloading flask-3.0.3-py3-none-any.whl (101 kB)
+#9 1.764 Downloading redis-5.0.8-py3-none-any.whl (255 kB)
+#9 1.769 Downloading gunicorn-22.0.0-py3-none-any.whl (84 kB)
+#9 1.773 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+#9 1.776 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#9 1.780 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#9 1.783 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#9 1.787 Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+#9 1.791 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#9 1.794 Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+#9 1.817 Installing collected packages: redis, packaging, MarkupSafe, itsdangerous, click, blinker, Werkzeug, Jinja2, gunicorn, flask
+#9 2.499 Successfully installed Jinja2-3.1.6 MarkupSafe-3.0.4 Werkzeug-3.1.9 blinker-1.9.0 click-8.5.1 flask-3.0.3 gunicorn-22.0.0 itsdangerous-2.2.0 packaging-26.4 redis-5.0.8
+#9 2.500 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#9 2.558 
+#9 2.558 [notice] A new release of pip is available: 25.0.1 -> 26.3
+#9 2.558 [notice] To update, run: pip install --upgrade pip
+#9 DONE 2.7s
+
+#10 [5/6] COPY app.py .
+#10 DONE 0.1s
+
+#11 [6/6] RUN useradd --system --uid 10001 appuser
+#11 0.156 useradd warning: appuser's uid 10001 is greater than SYS_UID_MAX 999
+#11 DONE 0.2s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 0.8s done
+#12 exporting manifest sha256:bc4e69c3cd5149ea87ad3e5859c1047b7fc52a9fa4a48708bb79a12de63b1d55 done
+#12 exporting config sha256:dd3aad1dd8f6fa76dae881999fe6a1775999b175b613d3ce43be6d18368b4b27 done
+#12 exporting attestation manifest sha256:b5e90e8f3b90e110945607d33c4a56d6936191e9f6b7d1c4615c41cf482e5782 done
+#12 exporting manifest list sha256:477d0e12d1211034a8f780ab3b1a20ca81334ab8025efa8dbdad2f7f7ecc0dad done
+#12 naming to docker.io/library/visit-app:ci done
+#12 unpacking to docker.io/library/visit-app:ci
+#12 unpacking to docker.io/library/visit-app:ci 0.3s done
+#12 DONE 1.2s
+WARNING: This output is designed for human readability. For machine-readable output, please use --format.
+IMAGE          ID             DISK USAGE   CONTENT SIZE   EXTRA
+visit-app:ci   477d0e12d121        204MB         49.5MB        
+##[group]Run hashicorp/setup-terraform@v3
+with:
+  terraform_version: 1.9.8
+  terraform_wrapper: false
+  cli_config_credentials_hostname: app.terraform.io
+##[endgroup]
+(node:2431) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[command]/usr/bin/unzip -o -q /home/runner/work/_temp/2079d56d-4fb6-4d79-87e4-e69cbb2c6fe9
+##[group]Run terraform version
+terraform version
+terraform init -input=false
+terraform fmt -check -diff
+terraform validate
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+Terraform v1.9.8
+on linux_amd64
++ provider registry.terraform.io/kreuzwerker/docker v3.9.0
+
+Your version of Terraform is out of date! The latest version
+is 1.17.3. You can update by downloading from https://www.terraform.io/downloads.html
+Initializing the backend...
+Initializing provider plugins...
+- Reusing previous version of kreuzwerker/docker from the dependency lock file
+- Installing kreuzwerker/docker v3.9.0...
+- Installed kreuzwerker/docker v3.9.0 (self-signed, key ID 0DCE698927DAF8EC)
+Partner and community providers are signed by their developers.
+If you'd like to know more about provider signing, you can read about it here:
+https://www.terraform.io/docs/cli/plugins/signing.html
+
+Terraform has been successfully initialized!
+
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+Success! The configuration is valid.
+
+##[group]Run terraform plan -input=false -out=tfplan
+terraform plan -input=false -out=tfplan
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # docker_container.app will be created
+  + resource "docker_container" "app" {
+      + attach                                      = false
+      + bridge                                      = (known after apply)
+      + command                                     = (known after apply)
+      + container_logs                              = (known after apply)
+      + container_read_refresh_timeout_milliseconds = 15000
+      + entrypoint                                  = (known after apply)
+      + env                                         = [
+          + "REDIS_HOST=redis",
+        ]
+      + exit_code                                   = (known after apply)
+      + hostname                                    = (known after apply)
+      + id                                          = (known after apply)
+      + image                                       = (known after apply)
+      + init                                        = (known after apply)
+      + ipc_mode                                    = (known after apply)
+      + log_driver                                  = (known after apply)
+      + logs                                        = false
+      + memory_reservation                          = 0
+      + must_run                                    = true
+      + name                                        = "app"
+      + network_data                                = (known after apply)
+      + network_mode                                = "bridge"
+      + read_only                                   = false
+      + remove_volumes                              = true
+      + restart                                     = "unless-stopped"
+      + rm                                          = false
+      + runtime                                     = (known after apply)
+      + security_opts                               = (known after apply)
+      + shm_size                                    = (known after apply)
+      + start                                       = true
+      + stdin_open                                  = false
+      + stop_signal                                 = (known after apply)
+      + stop_timeout                                = (known after apply)
+      + tty                                         = false
+      + wait                                        = false
+      + wait_timeout                                = 60
+
+      + healthcheck (known after apply)
+
+      + labels (known after apply)
+
+      + networks_advanced {
+          + aliases      = []
+          + name         = "visit-net"
+            # (3 unchanged attributes hidden)
+        }
+
+      + ports {
+          + external = 8080
+          + internal = 5000
+          + ip       = "127.0.0.1"
+          + protocol = "tcp"
+        }
+    }
+
+  # docker_container.redis will be created
+  + resource "docker_container" "redis" {
+      + attach                                      = false
+      + bridge                                      = (known after apply)
+      + command                                     = [
+          + "redis-server",
+          + "--appendonly",
+          + "yes",
+          + "--appendfsync",
+          + "everysec",
+        ]
+      + container_logs                              = (known after apply)
+      + container_read_refresh_timeout_milliseconds = 15000
+      + entrypoint                                  = (known after apply)
+      + env                                         = (known after apply)
+      + exit_code                                   = (known after apply)
+      + hostname                                    = (known after apply)
+      + id                                          = (known after apply)
+      + image                                       = (known after apply)
+      + init                                        = (known after apply)
+      + ipc_mode                                    = (known after apply)
+      + log_driver                                  = (known after apply)
+      + logs                                        = false
+      + memory_reservation                          = 0
+      + must_run                                    = true
+      + name                                        = "redis"
+      + network_data                                = (known after apply)
+      + network_mode                                = "bridge"
+      + read_only                                   = false
+      + remove_volumes                              = true
+      + restart                                     = "unless-stopped"
+      + rm                                          = false
+      + runtime                                     = (known after apply)
+      + security_opts                               = (known after apply)
+      + shm_size                                    = (known after apply)
+      + start                                       = true
+      + stdin_open                                  = false
+      + stop_signal                                 = (known after apply)
+      + stop_timeout                                = (known after apply)
+      + tty                                         = false
+      + wait                                        = false
+      + wait_timeout                                = 60
+
+      + healthcheck {
+          + interval       = "5s"
+          + retries        = 5
+          + start_interval = "0s"
+          + start_period   = "0s"
+          + test           = [
+              + "CMD",
+              + "redis-cli",
+              + "ping",
+            ]
+          + timeout        = "3s"
+        }
+
+      + labels (known after apply)
+
+      + networks_advanced {
+          + aliases      = [
+              + "redis",
+            ]
+          + name         = "visit-net"
+            # (3 unchanged attributes hidden)
+        }
+
+      + volumes {
+          + container_path = "/data"
+          + volume_name    = "redis-data"
+            # (2 unchanged attributes hidden)
+        }
+    }
+
+  # docker_image.app will be created
+  + resource "docker_image" "app" {
+      + id           = (known after apply)
+      + image_id     = (known after apply)
+      + keep_locally = true
+      + name         = "visit-app:latest"
+      + repo_digest  = (known after apply)
+      + triggers     = {
+          + "src_hash" = "2524154fc296c48ba7f76d0d97d00b43ea402ab9"
+        }
+
+      + build {
+          + additional_contexts = []
+          + cache_from          = []
+          + cache_to            = []
+          + context             = "./app"
+          + dockerfile          = "Dockerfile"
+          + extra_hosts         = []
+          + network_mode        = "default"
+          + remove              = true
+          + security_opt        = []
+          + tag                 = []
+            # (12 unchanged attributes hidden)
+        }
+    }
+
+  # docker_image.redis will be created
+  + resource "docker_image" "redis" {
+      + id           = (known after apply)
+      + image_id     = (known after apply)
+      + keep_locally = true
+      + name         = "redis:7-alpine"
+      + repo_digest  = (known after apply)
+    }
+
+  # docker_network.app will be created
+  + resource "docker_network" "app" {
+      + driver      = (known after apply)
+      + id          = (known after apply)
+      + internal    = (known after apply)
+      + ipam_driver = "default"
+      + name        = "visit-net"
+      + options     = (known after apply)
+      + scope       = (known after apply)
+
+      + ipam_config (known after apply)
+    }
+
+  # docker_volume.redis_data will be created
+  + resource "docker_volume" "redis_data" {
+      + driver     = (known after apply)
+      + id         = (known after apply)
+      + mountpoint = (known after apply)
+      + name       = "redis-data"
+    }
+
+Plan: 6 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + app_url = "http://127.0.0.1:8080"
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "tfplan"
+##[group]Run terraform apply -input=false -auto-approve tfplan
+terraform apply -input=false -auto-approve tfplan
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+docker_image.redis: Creating...
+docker_volume.redis_data: Creating...
+docker_network.app: Creating...
+docker_image.app: Creating...
+docker_volume.redis_data: Creation complete after 0s [id=redis-data]
+docker_image.app: Creation complete after 1s [id=sha256:8075e7eefa41fdaa3e78f8caf843564ff3070d2d1ee4697d314601f66327a548visit-app:latest]
+docker_image.redis: Creation complete after 2s [id=sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fberedis:7-alpine]
+docker_network.app: Creation complete after 2s [id=44ee822b241c45b4ff7f328b23076da9c33b0d3450b4d331014a394bed235d3b]
+docker_container.redis: Creating...
+docker_container.redis: Creation complete after 1s [id=44ee0be21b59898ee466b70eb51b0de2ced365c633a257e70bdc0776d5717fd9]
+docker_container.app: Creating...
+docker_container.app: Creation complete after 1s [id=09f2de223e0ecf4e48ad765398c048ab01d9046e7490869e44c5d308e7e3c1bb]
+
+Apply complete! Resources: 6 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+app_url = "http://127.0.0.1:8080"
+##[group]Run docker ps
+docker ps
+docker network inspect visit-net
+test "$(docker ps --filter status=running --format '{{.Names}}' | sort | tr '\n' ' ')" = "app redis "
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+CONTAINER ID   IMAGE          COMMAND                  CREATED         STATUS                                     PORTS                      NAMES
+09f2de223e0e   8075e7eefa41   "gunicorn --bind 0.0…"   1 second ago    Up Less than a second                      127.0.0.1:8080->5000/tcp   app
+44ee0be21b59   7f7d30b7fdd0   "docker-entrypoint.s…"   2 seconds ago   Up Less than a second (health: starting)   6379/tcp                   redis
+[
+    {
+        "Name": "visit-net",
+        "Id": "44ee822b241c45b4ff7f328b23076da9c33b0d3450b4d331014a394bed235d3b",
+        "Created": "2026-12-06T15:18:55.209569833Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "172.18.0.0/16",
+                    "Gateway": "172.18.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {},
+        "Containers": {
+            "09f2de223e0ecf4e48ad765398c048ab01d9046e7490869e44c5d308e7e3c1bb": {
+                "Name": "app",
+                "EndpointID": "b64e6cf8536e7986e0eba96bda5a5d709baa5f0f70619fcee03236526245a09e",
+                "MacAddress": "86:d9:bc:27:dd:d7",
+                "IPv4Address": "172.18.0.3/16",
+                "IPv6Address": ""
+            },
+            "44ee0be21b59898ee466b70eb51b0de2ced365c633a257e70bdc0776d5717fd9": {
+                "Name": "redis",
+                "EndpointID": "1aadae78c179d58b57cd82899250513c2de9d888311ffe1293abe8ac0786020d",
+                "MacAddress": "c2:b6:8a:12:56:ee",
+                "IPv4Address": "172.18.0.2/16",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.18.0.0/16": {
+                        "IPsInUse": 5,
+                        "DynamicIPsAvailable": 65531
+                    }
+                }
+            }
+        }
+    }
+]
+##[group]Run for i in $(seq 1 30); do
+for i in $(seq 1 30); do
+  curl -fsS http://127.0.0.1:8080/health && exit 0
+  sleep 2
+done
+echo "app did not become healthy in time" >&2
+docker logs app || true
+exit 1
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+{"status":"ok"}
+##[group]Run bash ./test.sh
+bash ./test.sh
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+== health ==
+{"status":"ok"}
+
+== name-based comms: app -> redis ==
+PING via hostname redis: True
+counter before: 5
+== removing redis container (volume stays) ==
+Outputs:
+
+app_url = "http://127.0.0.1:8080"
+counter after recreate: 5
+PASS: counter preserved
+##[group]Run terraform plan -input=false -detailed-exitcode
+terraform plan -input=false -detailed-exitcode
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+docker_volume.redis_data: Refreshing state... [id=redis-data]
+docker_network.app: Refreshing state... [id=44ee822b241c45b4ff7f328b23076da9c33b0d3450b4d331014a394bed235d3b]
+docker_image.redis: Refreshing state... [id=sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fberedis:7-alpine]
+docker_image.app: Refreshing state... [id=sha256:8075e7eefa41fdaa3e78f8caf843564ff3070d2d1ee4697d314601f66327a548visit-app:latest]
+docker_container.redis: Refreshing state... [id=50f528aae18fa8c2f5990e2358167b7a1f4ac5943dc8813799a01e8eb1c78f5d]
+docker_container.app: Refreshing state... [id=09f2de223e0ecf4e48ad765398c048ab01d9046e7490869e44c5d308e7e3c1bb]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+##[group]Run {
+{
+  echo "### Deployment result"
+  echo '```'
+  docker ps --format 'table {{.Names}}\t{{.Image}}\t{{.Ports}}\t{{.Status}}'
+  echo '```'
+  echo "Counter: $(curl -fsS http://127.0.0.1:8080/count || echo n/a)"
+} >> "$GITHUB_STEP_SUMMARY"
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+##[group]Run terraform destroy -input=false -auto-approve
+terraform destroy -input=false -auto-approve
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+docker_volume.redis_data: Refreshing state... [id=redis-data]
+docker_image.redis: Refreshing state... [id=sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fberedis:7-alpine]
+docker_network.app: Refreshing state... [id=44ee822b241c45b4ff7f328b23076da9c33b0d3450b4d331014a394bed235d3b]
+docker_image.app: Refreshing state... [id=sha256:8075e7eefa41fdaa3e78f8caf843564ff3070d2d1ee4697d314601f66327a548visit-app:latest]
+docker_container.redis: Refreshing state... [id=50f528aae18fa8c2f5990e2358167b7a1f4ac5943dc8813799a01e8eb1c78f5d]
+docker_container.app: Refreshing state... [id=09f2de223e0ecf4e48ad765398c048ab01d9046e7490869e44c5d308e7e3c1bb]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # docker_container.app will be destroyed
+  - resource "docker_container" "app" {
+      - attach                                      = false -> null
+      - command                                     = [
+          - "gunicorn",
+          - "--bind",
+          - "0.0.0.0:5000",
+          - "--workers",
+          - "2",
+          - "app:app",
+        ] -> null
+      - container_read_refresh_timeout_milliseconds = 15000 -> null
+      - cpu_shares                                  = 0 -> null
+      - dns                                         = [] -> null
+      - dns_opts                                    = [] -> null
+      - dns_search                                  = [] -> null
+      - entrypoint                                  = [] -> null
+      - env                                         = [
+          - "REDIS_HOST=redis",
+        ] -> null
+      - group_add                                   = [] -> null
+      - hostname                                    = "09f2de223e0e" -> null
+      - id                                          = "09f2de223e0ecf4e48ad765398c048ab01d9046e7490869e44c5d308e7e3c1bb" -> null
+      - image                                       = "sha256:8075e7eefa41fdaa3e78f8caf843564ff3070d2d1ee4697d314601f66327a548" -> null
+      - init                                        = false -> null
+      - ipc_mode                                    = "private" -> null
+      - log_driver                                  = "json-file" -> null
+      - log_opts                                    = {} -> null
+      - logs                                        = false -> null
+      - max_retry_count                             = 0 -> null
+      - memory                                      = 0 -> null
+      - memory_reservation                          = 0 -> null
+      - memory_swap                                 = 0 -> null
+      - must_run                                    = true -> null
+      - name                                        = "app" -> null
+      - network_data                                = [
+          - {
+              - gateway                   = "172.18.0.1"
+              - global_ipv6_prefix_length = 0
+              - ip_address                = "172.18.0.3"
+              - ip_prefix_length          = 16
+              - mac_address               = "86:d9:bc:27:dd:d7"
+              - network_name              = "visit-net"
+                # (2 unchanged attributes hidden)
+            },
+        ] -> null
+      - network_mode                                = "bridge" -> null
+      - privileged                                  = false -> null
+      - publish_all_ports                           = false -> null
+      - read_only                                   = false -> null
+      - remove_volumes                              = true -> null
+      - restart                                     = "unless-stopped" -> null
+      - rm                                          = false -> null
+      - runtime                                     = "runc" -> null
+      - security_opts                               = [] -> null
+      - shm_size                                    = 64 -> null
+      - start                                       = true -> null
+      - stdin_open                                  = false -> null
+      - stop_timeout                                = 0 -> null
+      - storage_opts                                = {} -> null
+      - sysctls                                     = {} -> null
+      - tmpfs                                       = {} -> null
+      - tty                                         = false -> null
+      - user                                        = "appuser" -> null
+      - wait                                        = false -> null
+      - wait_timeout                                = 60 -> null
+      - working_dir                                 = "/srv" -> null
+        # (6 unchanged attributes hidden)
+
+      - networks_advanced {
+          - aliases      = [] -> null
+          - name         = "visit-net" -> null
+            # (3 unchanged attributes hidden)
+        }
+
+      - ports {
+          - external = 8080 -> null
+          - internal = 5000 -> null
+          - ip       = "127.0.0.1" -> null
+          - protocol = "tcp" -> null
+        }
+    }
+
+  # docker_container.redis will be destroyed
+  - resource "docker_container" "redis" {
+      - attach                                      = false -> null
+      - command                                     = [
+          - "redis-server",
+          - "--appendonly",
+          - "yes",
+          - "--appendfsync",
+          - "everysec",
+        ] -> null
+      - container_read_refresh_timeout_milliseconds = 15000 -> null
+      - cpu_shares                                  = 0 -> null
+      - dns                                         = [] -> null
+      - dns_opts                                    = [] -> null
+      - dns_search                                  = [] -> null
+      - entrypoint                                  = [
+          - "docker-entrypoint.sh",
+        ] -> null
+      - env                                         = [] -> null
+      - group_add                                   = [] -> null
+      - hostname                                    = "50f528aae18f" -> null
+      - id                                          = "50f528aae18fa8c2f5990e2358167b7a1f4ac5943dc8813799a01e8eb1c78f5d" -> null
+      - image                                       = "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe" -> null
+      - init                                        = false -> null
+      - ipc_mode                                    = "private" -> null
+      - log_driver                                  = "json-file" -> null
+      - log_opts                                    = {} -> null
+      - logs                                        = false -> null
+      - max_retry_count                             = 0 -> null
+      - memory                                      = 0 -> null
+      - memory_reservation                          = 0 -> null
+      - memory_swap                                 = 0 -> null
+      - must_run                                    = true -> null
+      - name                                        = "redis" -> null
+      - network_data                                = [
+          - {
+              - gateway                   = "172.18.0.1"
+              - global_ipv6_prefix_length = 0
+              - ip_address                = "172.18.0.2"
+              - ip_prefix_length          = 16
+              - mac_address               = "3a:5a:11:04:9b:fb"
+              - network_name              = "visit-net"
+                # (2 unchanged attributes hidden)
+            },
+        ] -> null
+      - network_mode                                = "bridge" -> null
+      - privileged                                  = false -> null
+      - publish_all_ports                           = false -> null
+      - read_only                                   = false -> null
+      - remove_volumes                              = true -> null
+      - restart                                     = "unless-stopped" -> null
+      - rm                                          = false -> null
+      - runtime                                     = "runc" -> null
+      - security_opts                               = [] -> null
+      - shm_size                                    = 64 -> null
+      - start                                       = true -> null
+      - stdin_open                                  = false -> null
+      - stop_timeout                                = 0 -> null
+      - storage_opts                                = {} -> null
+      - sysctls                                     = {} -> null
+      - tmpfs                                       = {} -> null
+      - tty                                         = false -> null
+      - wait                                        = false -> null
+      - wait_timeout                                = 60 -> null
+      - working_dir                                 = "/data" -> null
+        # (7 unchanged attributes hidden)
+
+      - healthcheck {
+          - interval       = "5s" -> null
+          - retries        = 5 -> null
+          - start_interval = "0s" -> null
+          - start_period   = "0s" -> null
+          - test           = [
+              - "CMD",
+              - "redis-cli",
+              - "ping",
+            ] -> null
+          - timeout        = "3s" -> null
+        }
+
+      - networks_advanced {
+          - aliases      = [
+              - "redis",
+            ] -> null
+          - name         = "visit-net" -> null
+            # (3 unchanged attributes hidden)
+        }
+
+      - volumes {
+          - container_path = "/data" -> null
+          - read_only      = false -> null
+          - volume_name    = "redis-data" -> null
+            # (2 unchanged attributes hidden)
+        }
+    }
+
+  # docker_image.app will be destroyed
+  - resource "docker_image" "app" {
+      - id           = "sha256:8075e7eefa41fdaa3e78f8caf843564ff3070d2d1ee4697d314601f66327a548visit-app:latest" -> null
+      - image_id     = "sha256:8075e7eefa41fdaa3e78f8caf843564ff3070d2d1ee4697d314601f66327a548" -> null
+      - keep_locally = true -> null
+      - name         = "visit-app:latest" -> null
+      - repo_digest  = "visit-app@sha256:8075e7eefa41fdaa3e78f8caf843564ff3070d2d1ee4697d314601f66327a548" -> null
+      - triggers     = {
+          - "src_hash" = "2524154fc296c48ba7f76d0d97d00b43ea402ab9"
+        } -> null
+
+      - build {
+          - additional_contexts = [] -> null
+          - build_args          = {} -> null
+          - cache_from          = [] -> null
+          - cache_to            = [] -> null
+          - context             = "./app" -> null
+          - cpu_period          = 0 -> null
+          - cpu_quota           = 0 -> null
+          - cpu_shares          = 0 -> null
+          - dockerfile          = "Dockerfile" -> null
+          - extra_hosts         = [] -> null
+          - force_remove        = false -> null
+          - label               = {} -> null
+          - labels              = {} -> null
+          - memory              = 0 -> null
+          - memory_swap         = 0 -> null
+          - network_mode        = "default" -> null
+          - no_cache            = false -> null
+          - pull_parent         = false -> null
+          - remove              = true -> null
+          - security_opt        = [] -> null
+          - shm_size            = 0 -> null
+          - squash              = false -> null
+          - suppress_output     = false -> null
+          - tag                 = [] -> null
+            # (12 unchanged attributes hidden)
+        }
+    }
+
+  # docker_image.redis will be destroyed
+  - resource "docker_image" "redis" {
+      - id           = "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fberedis:7-alpine" -> null
+      - image_id     = "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe" -> null
+      - keep_locally = true -> null
+      - name         = "redis:7-alpine" -> null
+      - repo_digest  = "redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe" -> null
+    }
+
+  # docker_network.app will be destroyed
+  - resource "docker_network" "app" {
+      - attachable   = false -> null
+      - driver       = "bridge" -> null
+      - id           = "44ee822b241c45b4ff7f328b23076da9c33b0d3450b4d331014a394bed235d3b" -> null
+      - ingress      = false -> null
+      - internal     = false -> null
+      - ipam_driver  = "default" -> null
+      - ipam_options = {} -> null
+      - ipv6         = false -> null
+      - name         = "visit-net" -> null
+      - options      = {} -> null
+      - scope        = "local" -> null
+
+      - ipam_config {
+          - aux_address = {} -> null
+          - gateway     = "172.18.0.1" -> null
+          - subnet      = "172.18.0.0/16" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # docker_volume.redis_data will be destroyed
+  - resource "docker_volume" "redis_data" {
+      - driver      = "local" -> null
+      - driver_opts = {} -> null
+      - id          = "redis-data" -> null
+      - mountpoint  = "/var/lib/docker/volumes/redis-data/_data" -> null
+      - name        = "redis-data" -> null
+    }
+
+Plan: 0 to add, 0 to change, 6 to destroy.
+
+Changes to Outputs:
+  - app_url = "http://127.0.0.1:8080" -> null
+docker_container.app: Destroying... [id=09f2de223e0ecf4e48ad765398c048ab01d9046e7490869e44c5d308e7e3c1bb]
+docker_container.app: Destruction complete after 1s
+docker_image.app: Destroying... [id=sha256:8075e7eefa41fdaa3e78f8caf843564ff3070d2d1ee4697d314601f66327a548visit-app:latest]
+docker_container.redis: Destroying... [id=50f528aae18fa8c2f5990e2358167b7a1f4ac5943dc8813799a01e8eb1c78f5d]
+docker_image.app: Destruction complete after 0s
+docker_container.redis: Destruction complete after 0s
+docker_network.app: Destroying... [id=44ee822b241c45b4ff7f328b23076da9c33b0d3450b4d331014a394bed235d3b]
+docker_volume.redis_data: Destroying... [id=redis-data]
+docker_image.redis: Destroying... [id=sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fberedis:7-alpine]
+docker_image.redis: Destruction complete after 0s
+docker_volume.redis_data: Destruction complete after 2s
+docker_network.app: Destruction complete after 2s
+
+Destroy complete! Resources: 6 destroyed.
+
+Post job cleanup.
+[command]/usr/bin/git version
+git version 2.56.1
+Temporarily overriding HOME='/home/runner/work/_temp/79b232a0-5549-4686-9cfe-963812146404' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/redis-visit-counter-cicd/redis-visit-counter-cicd
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+http.https://github.com/.extraheader
+[command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Cleaning up orphan processes
+##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, hashicorp/setup-terraform@v3. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

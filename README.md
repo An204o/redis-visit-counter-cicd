@@ -30,3 +30,4 @@ runner's Docker daemon) -> `docker ps` / `network inspect` -> `./test.sh` (redis
 -> second `terraform plan -detailed-exitcode` (must be clean) -> `terraform destroy`.
 No secrets are required: the runner's local Docker daemon is the target environment.
 
+See `REPORT.md` for the CI/CD verification summary and `evidence/ci-run/` for the Actions run evidence.
